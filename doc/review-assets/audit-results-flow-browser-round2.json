@@ -1,0 +1,748 @@
+{
+  "generatedAt": "2026-12-10T07:48:43.716Z",
+  "frontend": "http://127.0.0.1:5178",
+  "mode": "real frontend, independent browser contexts sharing in-memory Mock state; every /api/** intercepted, unexpected APIs blocked; no real backend/model requests",
+  "businessCodeChanged": false,
+  "checks": [
+    {
+      "id": "P1-B-card",
+      "name": "双窗口知识卡旧表单覆盖新答案",
+      "reproduced": true,
+      "status": "browser-mock-confirmed",
+      "details": {
+        "contexts": "two independent contexts, one shared in-memory Mock backend",
+        "initialA": "最初的卡片答案：查询不存在的数据。",
+        "afterB": {
+          "title": "缓存穿透",
+          "question": "什么是缓存穿透？",
+          "answer": "B 窗口刚保存的新答案：用布隆过滤器减少不存在键的查询。",
+          "subjects": [
+            "计算机 / 缓存"
+          ],
+          "schema": "homecc-v1",
+          "sourceNoteId": "note:flow-source",
+          "events": [],
+          "relations": [],
+          "versions": [
+            {
+              "at": "2026-12-10T07:47:46.673Z",
+              "question": "什么是缓存穿透？",
+              "answer": "最初的卡片答案：查询不存在的数据。"
+            }
+          ]
+        },
+        "afterA": {
+          "title": "缓存穿透 · A 修改标题",
+          "question": "什么是缓存穿透？",
+          "answer": "最初的卡片答案：查询不存在的数据。",
+          "subjects": [
+            "计算机 / 缓存"
+          ],
+          "schema": "homecc-v1",
+          "sourceNoteId": "note:flow-source",
+          "events": [],
+          "relations": [],
+          "versions": [
+            {
+              "at": "2026-12-10T07:47:46.673Z",
+              "question": "什么是缓存穿透？",
+              "answer": "最初的卡片答案：查询不存在的数据。"
+            },
+            {
+              "at": "2026-12-10T07:47:56.790Z",
+              "question": "什么是缓存穿透？",
+              "answer": "B 窗口刚保存的新答案：用布隆过滤器减少不存在键的查询。"
+            }
+          ]
+        },
+        "bMessage": {
+          "notice": "已保存",
+          "dialogError": ""
+        },
+        "aMessage": {
+          "notice": "已保存",
+          "dialogError": ""
+        },
+        "bAnswerLostFromCurrent": true,
+        "bAnswerPreservedOnlyInVersions": true,
+        "recommendation": "对卡片编辑保存增加后端版本前置条件；冲突时保留草稿并提示比较。"
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            1171,
+            3818,
+            3850,
+            3866,
+            4216
+          ]
+        },
+        {
+          "file": "backend/knowledge_cloud/app.py",
+          "lines": [
+            154,
+            155,
+            158
+          ]
+        }
+      ],
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": []
+      },
+      "writes": [
+        {
+          "browser": "B",
+          "method": "PUT",
+          "path": "notes/note:flow-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"B 窗口刚保存的新答案：用布隆过滤器减少不存在键的查询。\",\"subjects\":[\"计算机 / 缓存\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:flow-source\",\"events\":[],\"relations\":[],\"versions\":[{\"at\":\"2026-12-10T07:47:46.673Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\"}]}"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:flow-card",
+          "body": {
+            "title": "缓存穿透 · A 修改标题",
+            "content": "{\"title\":\"缓存穿透 · A 修改标题\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\",\"subjects\":[\"计算机 / 缓存\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:flow-source\",\"events\":[],\"relations\":[],\"versions\":[{\"at\":\"2026-12-10T07:47:46.673Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\"},{\"at\":\"2026-12-10T07:47:56.790Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"B 窗口刚保存的新答案：用布隆过滤器减少不存在键的查询。\"}]}"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "P1-B-material",
+      "name": "双窗口资料库笔记旧弹窗覆盖新正文",
+      "reproduced": true,
+      "status": "browser-mock-confirmed",
+      "details": {
+        "initialA": "最初的笔记正文。",
+        "afterB": {
+          "id": "note:flow-source",
+          "title": "来源笔记",
+          "notebook_id": "notebook:materials",
+          "content": "B 窗口新笔记正文，必须保留。",
+          "updated": "2026-12-10T08:00:01.000Z"
+        },
+        "afterA": {
+          "id": "note:flow-source",
+          "title": "来源笔记 · A 修改标题",
+          "notebook_id": "notebook:materials",
+          "content": "最初的笔记正文。",
+          "updated": "2026-12-10T08:00:02.000Z"
+        },
+        "aMessage": {
+          "notice": "笔记已保存",
+          "dialogError": ""
+        },
+        "bContentLost": true,
+        "noteHasVersionHistory": false,
+        "recommendation": "资料库弹窗与笔记本统一版本冲突检查，并由后端原子比较版本。"
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            2110,
+            2334,
+            2338,
+            2345
+          ]
+        },
+        {
+          "file": "backend/knowledge_cloud/app.py",
+          "lines": [
+            154,
+            155,
+            158
+          ]
+        }
+      ],
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": []
+      },
+      "writes": [
+        {
+          "browser": "B",
+          "method": "PUT",
+          "path": "notes/note:flow-source",
+          "body": {
+            "title": "来源笔记",
+            "content": "B 窗口新笔记正文，必须保留。"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:flow-source",
+          "body": {
+            "title": "来源笔记 · A 修改标题",
+            "content": "最初的笔记正文。"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "P2-C",
+      "name": "删除较早自测记录后旧窗口撤销错位",
+      "reproduced": true,
+      "status": "browser-mock-confirmed",
+      "details": {
+        "staleButtonAction": "undo:1:note:flow-card",
+        "intendedRowText": "2026-12-06 · 翻卡自评困难撤销这条记录",
+        "beforeEvents": [
+          {
+            "source": "AI 自测 · 用户确认",
+            "quizId": "set-earlier",
+            "id": "event-quiz",
+            "kind": "记得",
+            "day": 20792,
+            "at": "2026-12-05T08:00:00.000Z"
+          },
+          {
+            "source": "翻卡自评",
+            "id": "event-intended",
+            "kind": "困难",
+            "day": 20793,
+            "at": "2026-12-06T08:00:00.000Z"
+          },
+          {
+            "source": "翻卡自评",
+            "id": "event-other",
+            "kind": "忘记了",
+            "day": 20794,
+            "at": "2026-12-07T08:00:00.000Z"
+          }
+        ],
+        "afterEarlierDeletedEvents": [
+          {
+            "source": "翻卡自评",
+            "id": "event-intended",
+            "kind": "困难",
+            "day": 20793,
+            "at": "2026-12-06T08:00:00.000Z"
+          },
+          {
+            "source": "翻卡自评",
+            "id": "event-other",
+            "kind": "忘记了",
+            "day": 20794,
+            "at": "2026-12-07T08:00:00.000Z"
+          }
+        ],
+        "afterUndoEvents": [
+          {
+            "source": "翻卡自评",
+            "id": "event-intended",
+            "kind": "困难",
+            "day": 20793,
+            "at": "2026-12-06T08:00:00.000Z"
+          },
+          {
+            "source": "翻卡自评",
+            "id": "event-other",
+            "kind": "忘记了",
+            "day": 20794,
+            "at": "2026-12-07T08:00:00.000Z",
+            "voided": true
+          }
+        ],
+        "voidedEventIds": [
+          "event-other"
+        ],
+        "intendedEventStillActive": true,
+        "fsrsReps": {
+          "before": 3,
+          "afterDeletion": 2,
+          "afterWrongUndo": 1
+        },
+        "visibleEventTexts": [
+          "2026-12-07 · 翻卡自评忘记了（已撤销）",
+          "2026-12-06 · 翻卡自评困难撤销这条记录"
+        ],
+        "aMessage": {
+          "notice": "",
+          "dialogError": ""
+        },
+        "recommendation": "撤销按钮携带稳定事件 ID，重新加载后按 ID 定位并校验，禁止使用渲染时数组下标。"
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            1352,
+            1840,
+            3594,
+            3597,
+            4216
+          ]
+        },
+        {
+          "file": "src/features/study/study.js",
+          "lines": [
+            58,
+            62,
+            72
+          ]
+        }
+      ],
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": []
+      },
+      "writes": [
+        {
+          "browser": "B",
+          "method": "PUT",
+          "path": "notes/note:flow-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\",\"subjects\":[\"计算机 / 缓存\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:flow-source\",\"events\":[{\"source\":\"翻卡自评\",\"id\":\"event-intended\",\"kind\":\"困难\",\"day\":20793,\"at\":\"2026-12-06T08:00:00.000Z\"},{\"source\":\"翻卡自评\",\"id\":\"event-other\",\"kind\":\"忘记了\",\"day\":20794,\"at\":\"2026-12-07T08:00:00.000Z\"}],\"relations\":[],\"scheduleBaseline\":{\"card\":null,\"offset\":0},\"card\":{\"due\":\"2026-12-07T08:01:00.000Z\",\"stability\":0.37539493,\"difficulty\":8.37863212,\"elapsed_days\":1,\"scheduled_days\":0,\"reps\":2,\"lapses\":0,\"learning_steps\":0,\"state\":1,\"last_review\":\"2026-12-07T08:00:00.000Z\"},\"quizSets\":[]}"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:flow-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\",\"subjects\":[\"计算机 / 缓存\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:flow-source\",\"events\":[{\"source\":\"翻卡自评\",\"id\":\"event-intended\",\"kind\":\"困难\",\"day\":20793,\"at\":\"2026-12-06T08:00:00.000Z\"},{\"source\":\"翻卡自评\",\"id\":\"event-other\",\"kind\":\"忘记了\",\"day\":20794,\"at\":\"2026-12-07T08:00:00.000Z\",\"voided\":true}],\"relations\":[],\"scheduleBaseline\":{\"card\":null,\"offset\":0},\"card\":{\"due\":\"2026-12-06T08:06:00.000Z\",\"stability\":1.2931,\"difficulty\":5.11217071,\"elapsed_days\":0,\"scheduled_days\":0,\"reps\":1,\"lapses\":0,\"learning_steps\":0,\"state\":1,\"last_review\":\"2026-12-06T08:00:00.000Z\"},\"quizSets\":[]}"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "P1-D-rename",
+      "name": "在途新聊天完成后写回重命名前分类",
+      "reproduced": true,
+      "status": "browser-mock-confirmed",
+      "details": {
+        "operation": "rename",
+        "afterCategoryOperation": {
+          "subjects": [
+            "计算机",
+            "计算机 / 数据结构",
+            "计算机 / 缓存原理"
+          ],
+          "semantic": false,
+          "materialNotebooks": {
+            "计算机 / 缓存原理": "notebook:materials"
+          },
+          "noteLocations": {
+            "note:flow-source": {
+              "scope": "计算机 / 缓存原理",
+              "book": "notebook:materials"
+            }
+          },
+          "conversations": {},
+          "answerNotes": {}
+        },
+        "operationMessage": {
+          "notice": "分类已保存",
+          "dialogError": ""
+        },
+        "afterAnswer": {
+          "subjects": [
+            "计算机",
+            "计算机 / 数据结构",
+            "计算机 / 缓存原理",
+            "计算机 / 缓存"
+          ],
+          "semantic": false,
+          "materialNotebooks": {
+            "计算机 / 缓存原理": "notebook:materials"
+          },
+          "noteLocations": {
+            "note:flow-source": {
+              "scope": "计算机 / 缓存原理",
+              "book": "notebook:materials"
+            }
+          },
+          "conversations": {
+            "chat:flow-1": {
+              "id": "chat:flow-1",
+              "subject": "计算机 / 缓存",
+              "title": "请解释缓存穿透。",
+              "references": []
+            }
+          },
+          "answerNotes": {}
+        },
+        "reintroducedOldPath": "计算机 / 缓存",
+        "conversationSubject": "计算机 / 缓存",
+        "chatHeaderAfterAnswer": " 计算机 / 缓存原理\n      新对话",
+        "answerText": "这是隔离 Mock 的回答，没有调用任何模型。\n",
+        "recommendation": "对分类使用稳定 ID，或让进行中的聊天任务同步分类映射；完成时验证捕获的范围仍有效。"
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            3227,
+            3536,
+            3579,
+            4000,
+            4017,
+            4077,
+            4080,
+            4085,
+            4166
+          ]
+        }
+      ],
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": []
+      },
+      "writes": [
+        {
+          "browser": "A",
+          "method": "POST",
+          "path": "chat/sessions",
+          "body": {
+            "notebook_id": "notebook:review",
+            "title": "请解释缓存穿透。"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "POST",
+          "path": "chat/execute",
+          "body": {
+            "session_id": "chat:flow-1",
+            "message": "请解释缓存穿透。",
+            "context": {
+              "sources": [],
+              "notes": []
+            }
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:flow-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\",\"subjects\":[\"计算机 / 缓存原理\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:flow-source\",\"events\":[],\"relations\":[]}"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\",\"计算机 / 缓存原理\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存原理\":\"notebook:materials\"},\"noteLocations\":{\"note:flow-source\":{\"scope\":\"计算机 / 缓存原理\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\",\"计算机 / 缓存原理\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存原理\":\"notebook:materials\"},\"noteLocations\":{\"note:flow-source\":{\"scope\":\"计算机 / 缓存原理\",\"book\":\"notebook:materials\"}},\"conversations\":{\"chat:flow-1\":{\"id\":\"chat:flow-1\",\"subject\":\"计算机 / 缓存\",\"title\":\"请解释缓存穿透。\",\"references\":[]}},\"answerNotes\":{}}}"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "P1-D-delete",
+      "name": "在途新聊天完成后写回已删除分类",
+      "reproduced": true,
+      "status": "browser-mock-confirmed",
+      "details": {
+        "operation": "delete",
+        "afterCategoryOperation": {
+          "subjects": [
+            "计算机",
+            "计算机 / 数据结构"
+          ],
+          "semantic": false,
+          "materialNotebooks": {
+            "计算机": "notebook:materials"
+          },
+          "noteLocations": {
+            "note:flow-source": {
+              "scope": "计算机",
+              "book": "notebook:materials"
+            }
+          },
+          "conversations": {},
+          "answerNotes": {}
+        },
+        "operationMessage": {
+          "notice": "已删除分类，内容已移至上一级",
+          "dialogError": ""
+        },
+        "afterAnswer": {
+          "subjects": [
+            "计算机",
+            "计算机 / 数据结构",
+            "计算机 / 缓存"
+          ],
+          "semantic": false,
+          "materialNotebooks": {
+            "计算机": "notebook:materials"
+          },
+          "noteLocations": {
+            "note:flow-source": {
+              "scope": "计算机",
+              "book": "notebook:materials"
+            }
+          },
+          "conversations": {
+            "chat:flow-1": {
+              "id": "chat:flow-1",
+              "subject": "计算机 / 缓存",
+              "title": "请解释缓存穿透。",
+              "references": []
+            }
+          },
+          "answerNotes": {}
+        },
+        "reintroducedOldPath": "计算机 / 缓存",
+        "conversationSubject": "计算机 / 缓存",
+        "chatHeaderAfterAnswer": " 计算机\n      新对话",
+        "answerText": "这是隔离 Mock 的回答，没有调用任何模型。\n",
+        "recommendation": "对分类使用稳定 ID，或让进行中的聊天任务同步分类映射；完成时验证捕获的范围仍有效。"
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            3227,
+            3536,
+            3579,
+            4000,
+            4017,
+            4077,
+            4080,
+            4085,
+            4166
+          ]
+        }
+      ],
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": []
+      },
+      "writes": [
+        {
+          "browser": "A",
+          "method": "POST",
+          "path": "chat/sessions",
+          "body": {
+            "notebook_id": "notebook:review",
+            "title": "请解释缓存穿透。"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "POST",
+          "path": "chat/execute",
+          "body": {
+            "session_id": "chat:flow-1",
+            "message": "请解释缓存穿透。",
+            "context": {
+              "sources": [],
+              "notes": []
+            }
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:flow-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\",\"subjects\":[\"计算机\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:flow-source\",\"events\":[],\"relations\":[]}"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\"],\"semantic\":false,\"materialNotebooks\":{\"计算机\":\"notebook:materials\"},\"noteLocations\":{\"note:flow-source\":{\"scope\":\"计算机\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机\":\"notebook:materials\"},\"noteLocations\":{\"note:flow-source\":{\"scope\":\"计算机\",\"book\":\"notebook:materials\"}},\"conversations\":{\"chat:flow-1\":{\"id\":\"chat:flow-1\",\"subject\":\"计算机 / 缓存\",\"title\":\"请解释缓存穿透。\",\"references\":[]}},\"answerNotes\":{}}}"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "P2-F",
+      "name": "分类移动最终设置保存失败，原重试按钮无法恢复",
+      "reproduced": true,
+      "status": "browser-mock-confirmed",
+      "details": {
+        "afterFailure": {
+          "card": {
+            "title": "缓存穿透",
+            "question": "什么是缓存穿透？",
+            "answer": "最初的卡片答案：查询不存在的数据。",
+            "subjects": [
+              "计算机 / 数据结构"
+            ],
+            "schema": "homecc-v1",
+            "sourceNoteId": "note:flow-source",
+            "events": [],
+            "relations": []
+          },
+          "settings": {
+            "subjects": [
+              "计算机",
+              "计算机 / 缓存",
+              "计算机 / 数据结构"
+            ],
+            "semantic": false,
+            "materialNotebooks": {
+              "计算机 / 缓存": "notebook:materials"
+            },
+            "noteLocations": {
+              "note:flow-source": {
+                "scope": "计算机 / 缓存",
+                "book": "notebook:materials"
+              }
+            },
+            "conversations": {},
+            "answerNotes": {}
+          },
+          "messages": {
+            "notice": "",
+            "dialogError": "请求失败（500）。Mock：最后一步设置写入失败"
+          },
+          "retryButtonVisible": true,
+          "retryButtonEnabled": true
+        },
+        "afterRetry": {
+          "card": {
+            "title": "缓存穿透",
+            "question": "什么是缓存穿透？",
+            "answer": "最初的卡片答案：查询不存在的数据。",
+            "subjects": [
+              "计算机 / 数据结构"
+            ],
+            "schema": "homecc-v1",
+            "sourceNoteId": "note:flow-source",
+            "events": [],
+            "relations": []
+          },
+          "settings": {
+            "subjects": [
+              "计算机",
+              "计算机 / 缓存",
+              "计算机 / 数据结构"
+            ],
+            "semantic": false,
+            "materialNotebooks": {
+              "计算机 / 缓存": "notebook:materials"
+            },
+            "noteLocations": {
+              "note:flow-source": {
+                "scope": "计算机 / 缓存",
+                "book": "notebook:materials"
+              }
+            },
+            "conversations": {},
+            "answerNotes": {}
+          },
+          "messages": {
+            "notice": "",
+            "dialogError": "请在学科内选择要操作的项目"
+          },
+          "writesAddedByRetry": 0,
+          "retryButtonVisible": true
+        },
+        "inconsistencyRemainsAfterRetry": true,
+        "recommendation": "为分类移动提供后端事务操作，或保存待完成映射，允许原操作重试补完已移动卡片关联笔记的位置。"
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            720,
+            723,
+            783,
+            3192,
+            3209,
+            3212,
+            4216
+          ]
+        },
+        {
+          "file": "README.md",
+          "lines": [
+            83
+          ]
+        }
+      ],
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": []
+      },
+      "writes": [
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:flow-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"最初的卡片答案：查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:flow-source\",\"events\":[],\"relations\":[]}"
+          },
+          "status": 200
+        },
+        {
+          "browser": "A",
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:materials\"},\"noteLocations\":{\"note:flow-source\":{\"scope\":\"计算机 / 数据结构\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+          },
+          "status": 500
+        }
+      ]
+    }
+  ]
+}

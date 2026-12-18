@@ -1,0 +1,377 @@
+{
+  "generatedAt": "2026-12-10T07:45:02.959Z",
+  "frontend": "http://127.0.0.1:5178",
+  "fixtureTime": "2026-12-10T07:44:52.891Z",
+  "isolation": {
+    "everyApiRequestMocked": true,
+    "unknownApisBlocked": true,
+    "realDataMutations": 0,
+    "unhandledMockRequests": [],
+    "browserPageErrors": [],
+    "mockMutationTotal": 19
+  },
+  "sourceHashesBefore": {
+    "src/app/main.js": "50d266b4ea53131ad9c8294fd6bffc1547cc85c31447bc1c13d328a23541d48a",
+    "src/styles/app.css": "7ab79bab72d0b1e3f69cf3226788666aeda2e8504b358a21cbacf2f73ca0bd63",
+    "src/features/notebook/view.js": "aa9fc26bc9fd1e61ba256f99ab5f2fc76caeb08f8fdd9a2b32d17d0ec11dd69f",
+    "src/shared/api.js": "7926c753f78c7c579e8be8736eba1f8f10fd051689481be5b9d5b867900345ca"
+  },
+  "sourceHashesAfter": {
+    "src/app/main.js": "50d266b4ea53131ad9c8294fd6bffc1547cc85c31447bc1c13d328a23541d48a",
+    "src/styles/app.css": "7ab79bab72d0b1e3f69cf3226788666aeda2e8504b358a21cbacf2f73ca0bd63",
+    "src/features/notebook/view.js": "aa9fc26bc9fd1e61ba256f99ab5f2fc76caeb08f8fdd9a2b32d17d0ec11dd69f",
+    "src/shared/api.js": "7926c753f78c7c579e8be8736eba1f8f10fd051689481be5b9d5b867900345ca"
+  },
+  "sourceFilesChangedDuringRun": [],
+  "checks": [
+    {
+      "name": "review-no-cards",
+      "status": "observed",
+      "details": {
+        "fixtureCards": 0,
+        "hasTodayReview": false,
+        "text": "今日复习\n手动收录\n卡片学科\n全部学科\n切换学科\n计算机\n0 张知识卡\n待复习 · 0\n\n先尝试回忆，再翻开答案。FSRS 根据自评安排下一次复习。\n\n今天的卡片已全部完成\n\n这里暂时没有知识点",
+        "message": "待复习 · 0\n\n先尝试回忆，再翻开答案。FSRS 根据自评安排下一次复习。\n\n今天的卡片已全部完成",
+        "empty": "这里暂时没有知识点",
+        "actions": [
+          {
+            "text": "手动收录",
+            "action": "add"
+          },
+          {
+            "text": "切换学科",
+            "action": "pickscope:review-subject"
+          },
+          {
+            "text": "计算机\n0 张知识卡",
+            "action": "review-subject:计算机"
+          }
+        ]
+      }
+    },
+    {
+      "name": "review-future-due-no-today-event",
+      "status": "observed",
+      "details": {
+        "fixtureCards": 1,
+        "hasTodayReview": false,
+        "text": "今日复习\n手动收录\n卡片学科\n全部学科\n切换学科\n计算机\n1 张知识卡\n待复习 · 0\n\n先尝试回忆，再翻开答案。FSRS 根据自评安排下一次复习。\n\n今天的卡片已全部完成\n\n这里暂时没有知识点",
+        "message": "待复习 · 0\n\n先尝试回忆，再翻开答案。FSRS 根据自评安排下一次复习。\n\n今天的卡片已全部完成",
+        "empty": "这里暂时没有知识点",
+        "actions": [
+          {
+            "text": "手动收录",
+            "action": "add"
+          },
+          {
+            "text": "切换学科",
+            "action": "pickscope:review-subject"
+          },
+          {
+            "text": "计算机\n1 张知识卡",
+            "action": "review-subject:计算机"
+          }
+        ]
+      }
+    },
+    {
+      "name": "review-completed-today",
+      "status": "observed",
+      "details": {
+        "fixtureCards": 1,
+        "hasTodayReview": true,
+        "text": "今日复习\n手动收录\n卡片学科\n全部学科\n切换学科\n计算机\n1 张知识卡\n待复习 · 0\n\n先尝试回忆，再翻开答案。FSRS 根据自评安排下一次复习。\n\n今天的卡片已全部完成\n\n这里暂时没有知识点",
+        "message": "待复习 · 0\n\n先尝试回忆，再翻开答案。FSRS 根据自评安排下一次复习。\n\n今天的卡片已全部完成",
+        "empty": "这里暂时没有知识点",
+        "actions": [
+          {
+            "text": "手动收录",
+            "action": "add"
+          },
+          {
+            "text": "切换学科",
+            "action": "pickscope:review-subject"
+          },
+          {
+            "text": "计算机\n1 张知识卡",
+            "action": "review-subject:计算机"
+          }
+        ]
+      }
+    },
+    {
+      "name": "startup-backend-503",
+      "status": "observed",
+      "details": {
+        "main": "无法读取知识云后端\n\n请确认本机后端已启动。\n\n重新连接",
+        "alerts": [],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "notebooks"
+          }
+        ]
+      }
+    },
+    {
+      "name": "startup-card-schema-error",
+      "status": "observed",
+      "details": {
+        "injectedError": "homecc-v1 记录 question 为数字",
+        "main": "无法读取知识云后端\n\n请确认本机后端已启动。\n\n重新连接",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "notebooks"
+          },
+          {
+            "method": "GET",
+            "path": "notes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "startup-invalid-hash-page",
+      "status": "observed",
+      "details": {
+        "inputHash": "#page=%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E9%A1%B5%E9%9D%A2&scope=%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E5%AD%A6%E7%A7%91",
+        "outputHash": "",
+        "title": "学习工作台",
+        "notice": "",
+        "main": "学习工作台\n手动收录\n今日复习\n今天的复习清单\n\n目前没有到期卡片。可以从已有对话收录知识，或开启一次新的提问。\n\n开始提问\n0\n知识卡\n0\n待复习\n0\n高频遗忘\n我的学科\n新建学科\n计算机\n0 张知识卡 · 1 个分类\n知识卡预览\n从对话收录\n留下值得记住的回答\n\n从已有对话中选一段，或手动写下你的第一张问答卡。\n\n选择历史对话\n最近对话\n\n完成一次提问后，对话会出现在这里。"
+      }
+    },
+    {
+      "name": "conversation-recency-after-oldest-followup",
+      "status": "observed",
+      "details": {
+        "createdCount": 6,
+        "followedUpSession": "chat:ux-1",
+        "oldestSessionMessages": [
+          "第 1 个会话",
+          "Mock 回答：第 1 个会话",
+          "继续最早的会话：刚刚发生的追问",
+          "Mock 回答：继续最早的会话：刚刚发生的追问"
+        ],
+        "homeBefore": [
+          {
+            "action": "resume:chat:ux-6",
+            "title": "第 6 个会话"
+          },
+          {
+            "action": "resume:chat:ux-5",
+            "title": "第 5 个会话"
+          },
+          {
+            "action": "resume:chat:ux-4",
+            "title": "第 4 个会话"
+          },
+          {
+            "action": "resume:chat:ux-3",
+            "title": "第 3 个会话"
+          }
+        ],
+        "homeAfter": [
+          {
+            "action": "resume:chat:ux-6",
+            "title": "第 6 个会话"
+          },
+          {
+            "action": "resume:chat:ux-5",
+            "title": "第 5 个会话"
+          },
+          {
+            "action": "resume:chat:ux-4",
+            "title": "第 4 个会话"
+          },
+          {
+            "action": "resume:chat:ux-3",
+            "title": "第 3 个会话"
+          }
+        ],
+        "historyBefore": [
+          {
+            "action": "resume:chat:ux-6",
+            "title": "第 6 个会话"
+          },
+          {
+            "action": "resume:chat:ux-5",
+            "title": "第 5 个会话"
+          },
+          {
+            "action": "resume:chat:ux-4",
+            "title": "第 4 个会话"
+          },
+          {
+            "action": "resume:chat:ux-3",
+            "title": "第 3 个会话"
+          },
+          {
+            "action": "resume:chat:ux-2",
+            "title": "第 2 个会话"
+          },
+          {
+            "action": "resume:chat:ux-1",
+            "title": "第 1 个会话"
+          }
+        ],
+        "historyAfter": [
+          {
+            "action": "resume:chat:ux-6",
+            "title": "第 6 个会话"
+          },
+          {
+            "action": "resume:chat:ux-5",
+            "title": "第 5 个会话"
+          },
+          {
+            "action": "resume:chat:ux-4",
+            "title": "第 4 个会话"
+          },
+          {
+            "action": "resume:chat:ux-3",
+            "title": "第 3 个会话"
+          },
+          {
+            "action": "resume:chat:ux-2",
+            "title": "第 2 个会话"
+          },
+          {
+            "action": "resume:chat:ux-1",
+            "title": "第 1 个会话"
+          }
+        ],
+        "settingsConversationKeys": [
+          "chat:ux-1",
+          "chat:ux-2",
+          "chat:ux-3",
+          "chat:ux-4",
+          "chat:ux-5",
+          "chat:ux-6"
+        ],
+        "settingsConversationEntries": [
+          {
+            "id": "chat:ux-1",
+            "subject": "计算机 / 数据库",
+            "title": "第 1 个会话",
+            "references": []
+          },
+          {
+            "id": "chat:ux-2",
+            "subject": "计算机 / 数据库",
+            "title": "第 2 个会话",
+            "references": []
+          },
+          {
+            "id": "chat:ux-3",
+            "subject": "计算机 / 数据库",
+            "title": "第 3 个会话",
+            "references": []
+          },
+          {
+            "id": "chat:ux-4",
+            "subject": "计算机 / 数据库",
+            "title": "第 4 个会话",
+            "references": []
+          },
+          {
+            "id": "chat:ux-5",
+            "subject": "计算机 / 数据库",
+            "title": "第 5 个会话",
+            "references": []
+          },
+          {
+            "id": "chat:ux-6",
+            "subject": "计算机 / 数据库",
+            "title": "第 6 个会话",
+            "references": []
+          }
+        ],
+        "mockMutationCount": 19
+      }
+    },
+    {
+      "name": "mobile-390-visual-and-tab-order",
+      "status": "observed",
+      "details": {
+        "boxes": {
+          "scope": {
+            "x": 14,
+            "y": 185,
+            "width": 362,
+            "height": 138.28125
+          },
+          "primary": {
+            "x": 14,
+            "y": 339.28125,
+            "width": 362,
+            "height": 438.28125
+          },
+          "newchat": {
+            "x": 265,
+            "y": 350.28125,
+            "width": 95,
+            "height": 41.09375
+          },
+          "question": {
+            "x": 38,
+            "y": 631.375,
+            "width": 314,
+            "height": 72
+          },
+          "send": {
+            "x": 239,
+            "y": 710.46875,
+            "width": 113,
+            "height": 43.09375
+          },
+          "scopeSwitch": {
+            "x": 301,
+            "y": 205.546875,
+            "width": 60,
+            "height": 31.796875
+          }
+        },
+        "keyboardOrder": [
+          {
+            "tag": "BUTTON",
+            "action": "newchat",
+            "id": null,
+            "text": "新对话"
+          },
+          {
+            "tag": "TEXTAREA",
+            "action": null,
+            "id": "question",
+            "text": "提问内容"
+          },
+          {
+            "tag": "BUTTON",
+            "action": "choose-context:计算机",
+            "id": null,
+            "text": "选择参考资料"
+          },
+          {
+            "tag": "BUTTON",
+            "action": "ask",
+            "id": null,
+            "text": "发送问题"
+          },
+          {
+            "tag": "BUTTON",
+            "action": "pickscope:chat-subject",
+            "id": null,
+            "text": "切换学科"
+          }
+        ],
+        "viewport": {
+          "width": 390,
+          "scrollWidth": 390
+        },
+        "scopeVisuallyBeforePrimary": true,
+        "domScopeAfterPrimary": true
+      }
+    }
+  ]
+}

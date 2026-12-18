@@ -1,0 +1,22 @@
+# Dependencies, build outputs and local tooling
+node_modules/
+dist/
+dist-standalone/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+*.log
+
+# Private settings and local study data
+.env
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key

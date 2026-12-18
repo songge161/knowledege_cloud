@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-10T15:49:35.435Z",
+  "frontend": "http://127.0.0.1:5178",
+  "checks": [
+    {
+      "name": "R2-10 无关联笔记卡片的正常保存（负对照）",
+      "status": "negative-control-confirmed",
+      "details": {
+        "cardSubjects": [
+          "计算机 / 数据结构"
+        ],
+        "settingsWriteAttempts": 0,
+        "failureHits": 0,
+        "notice": "已保存"
+      },
+      "correction": "旧结果错误地标成迁移失败已复现；该夹具没有关联来源笔记，设置失败注入实际未命中，不能支持 P1-C/P2-F。"
+    },
+    {
+      "name": "R2-11 仅观察夹具的初始会话顺序",
+      "status": "observation-only",
+      "details": {
+        "historyOrder": [
+          "resume:chat:5",
+          "resume:chat:4",
+          "resume:chat:3",
+          "resume:chat:2",
+          "resume:chat:1",
+          "resume:chat:0"
+        ],
+        "followupPerformed": false
+      },
+      "limitation": "该场景没有发送追问，不能单独证明续聊后顺序不变；活动排序见 ux-state-review-20261210.json。"
+    }
+  ]
+}

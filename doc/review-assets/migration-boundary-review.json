@@ -1,0 +1,657 @@
+{
+  "generatedAt": "2026-12-10T15:51:33.182Z",
+  "frontend": "http://127.0.0.1:5178",
+  "mode": "existing frontend + isolated in-memory API Mock; all /api/** intercepted, unknown APIs and external requests blocked; WebSockets closed; no backend/model calls",
+  "authorizedOutputs": [
+    "doc/review-assets/migration-boundary-review.mjs",
+    "doc/review-assets/migration-boundary-review.json"
+  ],
+  "sourceSHA256": {
+    "before": {
+      "src/shared/model.js": "286e25d048e03d71b7910bfa5ca0353372d70838118d21d53f297d622d15423b",
+      "src/features/classification/classify.js": "31741f97f12c8e8ff9cc261bf5ee1b784a962fdf15e87e127248b5ca168512de",
+      "src/features/quiz/quiz.js": "f86cbc3d10546aded6f4c363f220e47315c5cecc9c154e69796d464af414353a",
+      "src/features/notebook/editor.css": "2da165ac97338a9bf52b8155ab5ea907fa721da30779523be6565af8627ec444",
+      "src/features/notebook/placement.js": "3a1512cb825c3bf1a451d0cf80eacb207ca8de9d604f19cf211391d7e311d97c",
+      "src/shared/dom.js": "7b692ce8ab257d157ab92babbcf8a4fb289691f497545ae6f3dcf130be078319",
+      "src/features/library/library.js": "1273f2865baeaefb984ce72980044966f1b840857f67006c48b84af4f680f5cc",
+      "src/features/notebook/MarkdownEditor.jsx": "e22ac1ec15ef73c243f05e6efa1294ecd983e148c8a36a52df1a747852677483",
+      "src/features/notebook/view.js": "aa9fc26bc9fd1e61ba256f99ab5f2fc76caeb08f8fdd9a2b32d17d0ec11dd69f",
+      "src/features/notebook/management.js": "d0bdde4c8f886a51a99e32d98c7463ea7d893685baa82e0f4faa8b7d03710ffc",
+      "src/features/study/study.js": "b3ef68699ba6376012b19591190865317d6d492ebd56cb5be4ba3d3156e543b9",
+      "src/features/knowledge/similarity.js": "1f3edf3748ca65e033f865eafe803ccf47731843411abb567e4b675e6bd88e66",
+      "src/features/knowledge/duplicate-warning.js": "b44a350a2556446b59119b5b527131dbb55eff0d8312a116367fb479f2528cd6",
+      "src/features/knowledge/card-search.js": "c9c6a76df8fc83c403e930ed6e5590783ac9c9d7caf3d407ce25d8ace5e166f3",
+      "src/features/knowledge/card-draft.js": "7af24291ed8f530471d94584d6a90cb7ca87a5ac47b7a3d643660fb5c0ad2f0c",
+      "src/shared/api.js": "7926c753f78c7c579e8be8736eba1f8f10fd051689481be5b9d5b867900345ca",
+      "src/shared/markdown.js": "c1da4f8df271956ffb2884c9db260dfdd2d5d1df34c6381a9df3a1bb685bc0ce",
+      "src/styles/app.css": "7ab79bab72d0b1e3f69cf3226788666aeda2e8504b358a21cbacf2f73ca0bd63",
+      "src/features/study/preferences.js": "7b53c006c88efbc596a4fc102319ef28f6894b908576ec0b09827eb6c1ac6f81",
+      "src/app/main.js": "50d266b4ea53131ad9c8294fd6bffc1547cc85c31447bc1c13d328a23541d48a"
+    },
+    "after": {
+      "src/shared/model.js": "286e25d048e03d71b7910bfa5ca0353372d70838118d21d53f297d622d15423b",
+      "src/features/classification/classify.js": "31741f97f12c8e8ff9cc261bf5ee1b784a962fdf15e87e127248b5ca168512de",
+      "src/features/quiz/quiz.js": "f86cbc3d10546aded6f4c363f220e47315c5cecc9c154e69796d464af414353a",
+      "src/features/notebook/editor.css": "2da165ac97338a9bf52b8155ab5ea907fa721da30779523be6565af8627ec444",
+      "src/features/notebook/placement.js": "3a1512cb825c3bf1a451d0cf80eacb207ca8de9d604f19cf211391d7e311d97c",
+      "src/shared/dom.js": "7b692ce8ab257d157ab92babbcf8a4fb289691f497545ae6f3dcf130be078319",
+      "src/features/library/library.js": "1273f2865baeaefb984ce72980044966f1b840857f67006c48b84af4f680f5cc",
+      "src/features/notebook/MarkdownEditor.jsx": "e22ac1ec15ef73c243f05e6efa1294ecd983e148c8a36a52df1a747852677483",
+      "src/features/notebook/view.js": "aa9fc26bc9fd1e61ba256f99ab5f2fc76caeb08f8fdd9a2b32d17d0ec11dd69f",
+      "src/features/notebook/management.js": "d0bdde4c8f886a51a99e32d98c7463ea7d893685baa82e0f4faa8b7d03710ffc",
+      "src/features/study/study.js": "b3ef68699ba6376012b19591190865317d6d492ebd56cb5be4ba3d3156e543b9",
+      "src/features/knowledge/similarity.js": "1f3edf3748ca65e033f865eafe803ccf47731843411abb567e4b675e6bd88e66",
+      "src/features/knowledge/duplicate-warning.js": "b44a350a2556446b59119b5b527131dbb55eff0d8312a116367fb479f2528cd6",
+      "src/features/knowledge/card-search.js": "c9c6a76df8fc83c403e930ed6e5590783ac9c9d7caf3d407ce25d8ace5e166f3",
+      "src/features/knowledge/card-draft.js": "7af24291ed8f530471d94584d6a90cb7ca87a5ac47b7a3d643660fb5c0ad2f0c",
+      "src/shared/api.js": "7926c753f78c7c579e8be8736eba1f8f10fd051689481be5b9d5b867900345ca",
+      "src/shared/markdown.js": "c1da4f8df271956ffb2884c9db260dfdd2d5d1df34c6381a9df3a1bb685bc0ce",
+      "src/styles/app.css": "7ab79bab72d0b1e3f69cf3226788666aeda2e8504b358a21cbacf2f73ca0bd63",
+      "src/features/study/preferences.js": "7b53c006c88efbc596a4fc102319ef28f6894b908576ec0b09827eb6c1ac6f81",
+      "src/app/main.js": "50d266b4ea53131ad9c8294fd6bffc1547cc85c31447bc1c13d328a23541d48a"
+    },
+    "unchanged": true
+  },
+  "scenarioCount": 2,
+  "optionalThirdScenario": "not run: kept review to the two required scenarios",
+  "checks": [
+    {
+      "id": "M1",
+      "name": "编辑卡片：noteLocations 先成功、卡片 PUT500，原按钮重试",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            3818,
+            3836,
+            3844,
+            3850,
+            3878,
+            4216
+          ]
+        },
+        {
+          "file": "src/features/notebook/placement.js",
+          "lines": [
+            15,
+            19,
+            29,
+            34
+          ]
+        },
+        {
+          "file": "src/shared/api.js",
+          "lines": [
+            136,
+            142,
+            148
+          ]
+        }
+      ],
+      "details": {
+        "afterFailure": {
+          "card": {
+            "id": "note:migration-card",
+            "title": "缓存穿透",
+            "question": "什么是缓存穿透？",
+            "answer": "查询不存在的数据。",
+            "subjects": [
+              "计算机 / 缓存"
+            ],
+            "schema": "homecc-v1",
+            "sourceNoteId": "note:migration-source",
+            "events": [],
+            "relations": []
+          },
+          "settings": {
+            "subjects": [
+              "计算机",
+              "计算机 / 缓存",
+              "计算机 / 数据结构"
+            ],
+            "semantic": false,
+            "materialNotebooks": {
+              "计算机 / 缓存": "notebook:materials"
+            },
+            "noteLocations": {
+              "note:migration-source": {
+                "scope": "计算机 / 数据结构",
+                "book": "notebook:materials"
+              }
+            },
+            "conversations": {},
+            "answerNotes": {}
+          },
+          "ui": {
+            "dialogOpen": true,
+            "dialogError": "请求失败（500）。Mock：卡片写入失败",
+            "notice": "",
+            "retryButtonVisible": true,
+            "retryButtonEnabled": true,
+            "checkedSubjects": [
+              "计算机 / 数据结构"
+            ],
+            "managerChecked": [],
+            "managerRowsText": ""
+          },
+          "writes": [
+            {
+              "method": "PUT",
+              "path": "notes/note:config",
+              "status": 200
+            },
+            {
+              "method": "PUT",
+              "path": "notes/note:migration-card",
+              "status": 500
+            }
+          ]
+        },
+        "afterRetry": {
+          "card": {
+            "title": "缓存穿透",
+            "question": "什么是缓存穿透？",
+            "answer": "查询不存在的数据。",
+            "subjects": [
+              "计算机 / 数据结构"
+            ],
+            "schema": "homecc-v1",
+            "sourceNoteId": "note:migration-source",
+            "events": [],
+            "relations": [],
+            "versions": [
+              {
+                "at": "2026-12-10T15:51:32.327Z",
+                "question": "什么是缓存穿透？",
+                "answer": "查询不存在的数据。"
+              }
+            ]
+          },
+          "settings": {
+            "subjects": [
+              "计算机",
+              "计算机 / 缓存",
+              "计算机 / 数据结构"
+            ],
+            "semantic": false,
+            "materialNotebooks": {
+              "计算机 / 缓存": "notebook:materials"
+            },
+            "noteLocations": {
+              "note:migration-source": {
+                "scope": "计算机 / 数据结构",
+                "book": "notebook:materials"
+              }
+            },
+            "conversations": {},
+            "answerNotes": {}
+          },
+          "ui": {
+            "dialogOpen": false,
+            "dialogError": "",
+            "notice": "已保存",
+            "retryButtonVisible": false,
+            "retryButtonEnabled": true,
+            "checkedSubjects": [],
+            "managerChecked": [],
+            "managerRowsText": ""
+          },
+          "writesAddedByRetry": 1,
+          "retryWrites": [
+            {
+              "method": "PUT",
+              "path": "notes/note:migration-card",
+              "status": 200
+            }
+          ]
+        },
+        "conclusion": "卡片失败时已保存的笔记位置不回滚，短暂不一致；原保存按钮重试只新增 1 次卡片写入并恢复一致。"
+      },
+      "failureInjection": {
+        "noteId": "note:migration-card",
+        "remaining": 0,
+        "hits": 1,
+        "requestBody": {
+          "title": "缓存穿透",
+          "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:migration-source\",\"events\":[],\"relations\":[],\"versions\":[{\"at\":\"2026-12-10T15:51:32.067Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\"}]}"
+        }
+      },
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "apiRequestsIntercepted": 13,
+        "continuedApiRequests": 0,
+        "pageErrors": [],
+        "unexpectedApi": [],
+        "blockedExternal": []
+      },
+      "finalState": {
+        "card": {
+          "title": "缓存穿透",
+          "question": "什么是缓存穿透？",
+          "answer": "查询不存在的数据。",
+          "subjects": [
+            "计算机 / 数据结构"
+          ],
+          "schema": "homecc-v1",
+          "sourceNoteId": "note:migration-source",
+          "events": [],
+          "relations": [],
+          "versions": [
+            {
+              "at": "2026-12-10T15:51:32.327Z",
+              "question": "什么是缓存穿透？",
+              "answer": "查询不存在的数据。"
+            }
+          ]
+        },
+        "settings": {
+          "subjects": [
+            "计算机",
+            "计算机 / 缓存",
+            "计算机 / 数据结构"
+          ],
+          "semantic": false,
+          "materialNotebooks": {
+            "计算机 / 缓存": "notebook:materials"
+          },
+          "noteLocations": {
+            "note:migration-source": {
+              "scope": "计算机 / 数据结构",
+              "book": "notebook:materials"
+            }
+          },
+          "conversations": {},
+          "answerNotes": {}
+        }
+      },
+      "writes": [
+        {
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 缓存\",\"计算机 / 数据结构\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:materials\"},\"noteLocations\":{\"note:migration-source\":{\"scope\":\"计算机 / 数据结构\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+          },
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:migration-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:migration-source\",\"events\":[],\"relations\":[],\"versions\":[{\"at\":\"2026-12-10T15:51:32.067Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\"}]}"
+          },
+          "status": 500
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:migration-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:migration-source\",\"events\":[],\"relations\":[],\"versions\":[{\"at\":\"2026-12-10T15:51:32.327Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\"}]}"
+          },
+          "status": 200
+        }
+      ],
+      "trace": [
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 缓存\",\"计算机 / 数据结构\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:materials\"},\"noteLocations\":{\"note:migration-source\":{\"scope\":\"计算机 / 数据结构\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+          },
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:migration-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:migration-source\",\"events\":[],\"relations\":[],\"versions\":[{\"at\":\"2026-12-10T15:51:32.067Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\"}]}"
+          },
+          "status": 500
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:migration-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:migration-source\",\"events\":[],\"relations\":[],\"versions\":[{\"at\":\"2026-12-10T15:51:32.327Z\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\"}]}"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "分类管理：卡片成功后最终 settings PUT500，原按钮重试",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            720,
+            723,
+            754,
+            783,
+            3192,
+            3209,
+            3210,
+            3212,
+            4216,
+            4221
+          ]
+        },
+        {
+          "file": "src/features/notebook/placement.js",
+          "lines": [
+            15,
+            29,
+            34
+          ]
+        }
+      ],
+      "details": {
+        "afterFailure": {
+          "card": {
+            "title": "缓存穿透",
+            "question": "什么是缓存穿透？",
+            "answer": "查询不存在的数据。",
+            "subjects": [
+              "计算机 / 数据结构"
+            ],
+            "schema": "homecc-v1",
+            "sourceNoteId": "note:migration-source",
+            "events": [],
+            "relations": []
+          },
+          "settings": {
+            "subjects": [
+              "计算机",
+              "计算机 / 缓存",
+              "计算机 / 数据结构"
+            ],
+            "semantic": false,
+            "materialNotebooks": {
+              "计算机 / 缓存": "notebook:materials"
+            },
+            "noteLocations": {
+              "note:migration-source": {
+                "scope": "计算机 / 缓存",
+                "book": "notebook:materials"
+              }
+            },
+            "conversations": {},
+            "answerNotes": {}
+          },
+          "ui": {
+            "dialogOpen": true,
+            "dialogError": "请求失败（500）。Mock：最后一步设置写入失败",
+            "notice": "",
+            "retryButtonVisible": true,
+            "retryButtonEnabled": true,
+            "checkedSubjects": [],
+            "managerChecked": [
+              "card:note:migration-card"
+            ],
+            "managerRowsText": "\n    \n    来源笔记\n    笔记\n    —\n    \n    缓存穿透\n    知识卡\n    —"
+          },
+          "writes": [
+            {
+              "method": "PUT",
+              "path": "notes/note:migration-card",
+              "status": 200
+            },
+            {
+              "method": "PUT",
+              "path": "notes/note:config",
+              "status": 500
+            }
+          ]
+        },
+        "afterRetry": {
+          "card": {
+            "title": "缓存穿透",
+            "question": "什么是缓存穿透？",
+            "answer": "查询不存在的数据。",
+            "subjects": [
+              "计算机 / 数据结构"
+            ],
+            "schema": "homecc-v1",
+            "sourceNoteId": "note:migration-source",
+            "events": [],
+            "relations": []
+          },
+          "settings": {
+            "subjects": [
+              "计算机",
+              "计算机 / 缓存",
+              "计算机 / 数据结构"
+            ],
+            "semantic": false,
+            "materialNotebooks": {
+              "计算机 / 缓存": "notebook:materials"
+            },
+            "noteLocations": {
+              "note:migration-source": {
+                "scope": "计算机 / 缓存",
+                "book": "notebook:materials"
+              }
+            },
+            "conversations": {},
+            "answerNotes": {}
+          },
+          "ui": {
+            "dialogOpen": true,
+            "dialogError": "请在学科内选择要操作的项目",
+            "notice": "",
+            "retryButtonVisible": true,
+            "retryButtonEnabled": true,
+            "checkedSubjects": [],
+            "managerChecked": [
+              "card:note:migration-card"
+            ],
+            "managerRowsText": "\n    \n    来源笔记\n    笔记\n    —\n    \n    缓存穿透\n    知识卡\n    —"
+          },
+          "writesAddedByRetry": 0,
+          "retryWrites": []
+        },
+        "conclusion": "卡片已移动而笔记位置仍在旧分类；对话框保留可点按钮，但原按钮重试在选择校验处失败，新增写入 0，不一致持续。"
+      },
+      "failureInjection": {
+        "noteId": "note:config",
+        "remaining": 0,
+        "hits": 1,
+        "requestBody": {
+          "title": "知识云设置",
+          "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:materials\"},\"noteLocations\":{\"note:migration-source\":{\"scope\":\"计算机 / 数据结构\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+        }
+      },
+      "isolation": {
+        "allApiRequestsMocked": true,
+        "apiRequestsIntercepted": 12,
+        "continuedApiRequests": 0,
+        "pageErrors": [],
+        "unexpectedApi": [],
+        "blockedExternal": []
+      },
+      "finalState": {
+        "card": {
+          "title": "缓存穿透",
+          "question": "什么是缓存穿透？",
+          "answer": "查询不存在的数据。",
+          "subjects": [
+            "计算机 / 数据结构"
+          ],
+          "schema": "homecc-v1",
+          "sourceNoteId": "note:migration-source",
+          "events": [],
+          "relations": []
+        },
+        "settings": {
+          "subjects": [
+            "计算机",
+            "计算机 / 缓存",
+            "计算机 / 数据结构"
+          ],
+          "semantic": false,
+          "materialNotebooks": {
+            "计算机 / 缓存": "notebook:materials"
+          },
+          "noteLocations": {
+            "note:migration-source": {
+              "scope": "计算机 / 缓存",
+              "book": "notebook:materials"
+            }
+          },
+          "conversations": {},
+          "answerNotes": {}
+        }
+      },
+      "writes": [
+        {
+          "method": "PUT",
+          "path": "notes/note:migration-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:migration-source\",\"events\":[],\"relations\":[]}"
+          },
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:materials\"},\"noteLocations\":{\"note:migration-source\":{\"scope\":\"计算机 / 数据结构\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+          },
+          "status": 500
+        }
+      ],
+      "trace": [
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:migration-card",
+          "body": {
+            "title": "缓存穿透",
+            "content": "{\"title\":\"缓存穿透\",\"question\":\"什么是缓存穿透？\",\"answer\":\"查询不存在的数据。\",\"subjects\":[\"计算机 / 数据结构\"],\"schema\":\"homecc-v1\",\"sourceNoteId\":\"note:migration-source\",\"events\":[],\"relations\":[]}"
+          },
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:config",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 数据结构\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:materials\"},\"noteLocations\":{\"note:migration-source\":{\"scope\":\"计算机 / 数据结构\",\"book\":\"notebook:materials\"}},\"conversations\":{},\"answerNotes\":{}}}"
+          },
+          "status": 500
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "exitCode": 0
+}

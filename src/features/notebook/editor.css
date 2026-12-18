@@ -1,0 +1,92 @@
+.note-markdown-editor {
+  min-width: 0;
+  margin: 12px 0;
+}
+.note-markdown-editor .w-md-editor {
+  --color-border-default: var(--line);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.note-markdown-editor .w-md-editor-toolbar button {
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  border: 0;
+  padding: 4px 6px;
+  height: auto;
+}
+.note-markdown-editor .w-md-editor-text-input {
+  min-height: 0;
+  border: 0;
+  resize: none;
+}
+.note-markdown-editor .w-md-editor-preview .markdown {
+  overflow-wrap: anywhere;
+}
+.note-markdown-editor .w-md-editor-preview .markdown pre {
+  overflow: auto;
+}
+
+/* Keep both panes readable when the notebook and navigation share a small window. */
+.notebook-sheet .w-md-editor-show-live .w-md-editor-content {
+  container-type: inline-size;
+}
+@container (max-width: 490px) {
+  .notebook-sheet .w-md-editor-show-live .w-md-editor-input {
+    width: 100%;
+    height: 50%;
+  }
+  .notebook-sheet .w-md-editor-show-live .w-md-editor-preview {
+    width: 100%;
+    top: 50%;
+    padding: 10px 12px;
+    box-shadow: inset 0 1px var(--line);
+  }
+}
+
+#notebook-markdown-editor {
+  margin: 8px 0 0;
+}
+#notebook-markdown-editor .note-links {
+  margin: 0 0 8px 4px;
+}
+#notebook-markdown-editor .w-md-editor-show-preview .w-md-editor-toolbar {
+  justify-content: flex-end;
+}
+#notebook-markdown-editor
+  .w-md-editor-show-preview
+  .w-md-editor-toolbar
+  > ul:first-child,
+#notebook-markdown-editor:has(.w-md-editor-show-preview) .note-links {
+  display: none;
+}
+#notebook-markdown-editor .w-md-editor-show-preview .w-md-editor-preview {
+  padding: 6px clamp(12px, 2vw, 26px) 20px;
+}
+#notebook-markdown-editor .w-md-editor-preview .markdown {
+  margin: 0;
+  padding: 10px 0;
+  background: transparent;
+}
+#notebook-markdown-editor
+  .w-md-editor-toolbar
+  button[data-name]:is([aria-pressed="true"], :focus-visible) {
+  color: var(--accent-deep);
+  background: var(--soft);
+}
+
+#notebook-markdown-editor:has(.w-md-editor-show-preview) {
+  --note-chrome: 236px;
+}
+#notebook-markdown-editor .markdown > :first-child {
+  margin-top: 0;
+}
+#notebook-markdown-editor .markdown p {
+  margin-block: 0.55em;
+}
+#notebook-markdown-editor .markdown :is(ul, ol) {
+  margin-block: 0.5em;
+}
+#notebook-markdown-editor .markdown li {
+  margin-block: 0.18em;
+}

@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-10T04:52:10.849Z",
+  "frontend": "http://127.0.0.1:5178",
+  "mode": "real frontend, all /api/** intercepted; no real backend writes or model calls",
+  "checks": [
+    {
+      "name": "R2-07 资料库笔记模态编辑没有草稿保护",
+      "status": "confirmed",
+      "details": {
+        "titleAfterReopen": "",
+        "contentAfterReopen": "",
+        "closeGuard": false
+      }
+    }
+  ]
+}

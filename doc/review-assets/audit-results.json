@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-10T02:03:51.550Z",
+  "frontend": "http://127.0.0.1:5178",
+  "mode": "real frontend, all /api/** intercepted; no real backend writes or model calls",
+  "checks": [
+    {
+      "name": "T01 首次使用先提问会被学科前置条件拦住",
+      "status": "test-error",
+      "error": "The input did not match the regular expression /请先选择提问学科/. Input:\n\n''\n"
+    },
+    {
+      "name": "T02 新建知识卡关闭后草稿消失",
+      "status": "test-error",
+      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('dialog') to be hidden\n    24 × locator resolved to visible <dialog open=\"\" data-size=\"wide\" aria-labelledby=\"modal-title\">…</dialog>\n"
+    },
+    {
+      "name": "T03 后端断开阻止弹窗关闭按钮",
+      "status": "test-error",
+      "error": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "name": "T04 简单导航也会读取整份知识库",
+      "status": "test-error",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(navigationCalls.some(call => call.path === 'notebooks'))\n"
+    },
+    {
+      "name": "T05 多个相似候选的意图按钮固定记录第一个",
+      "status": "test-error",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('[data-act=\"intent:忘记了:note:cache1\"]').first()\n"
+    },
+    {
+      "name": "T06 已查看答案仍能计入答对和简单自评",
+      "status": "test-error",
+      "error": "locator.innerText: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('.quiz-results-heading')\n"
+    },
+    {
+      "name": "T07 长模型请求期间其他导航被静默忽略",
+      "status": "test-error",
+      "error": "Expected values to be strictly equal:\n\n'卡片库' !== '提问'\n"
+    },
+    {
+      "name": "T08 移动端尺寸与弹窗可访问名称",
+      "status": "test-error",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'modal-title'\n- null\n"
+    },
+    {
+      "name": "T09 首页搜索与卡片库搜索对多关键词语义不同",
+      "status": "test-error",
+      "error": "Expected values to be strictly equal:\n\n2 !== 0\n"
+    },
+    {
+      "name": "T10 撤销自测试评后原试卷不能再次自评",
+      "status": "test-error",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('[data-act=\"quizrate:记得\"]').first()\n"
+    }
+  ]
+}

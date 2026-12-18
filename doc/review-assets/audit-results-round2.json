@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2026-12-10T02:10:24.578Z",
+  "frontend": "http://127.0.0.1:5178",
+  "mode": "real frontend, all /api/** intercepted with isolated mock state; no real backend writes or model calls",
+  "checks": [
+    {
+      "name": "R2-01 知识卡关闭保护可保存并恢复草稿",
+      "status": "confirmed",
+      "details": {
+        "restoredTitle": "第二轮未保存的复利卡",
+        "guard": true
+      }
+    },
+    {
+      "name": "R2-02 后端离线时详情仍可关闭且无需刷新数据",
+      "status": "confirmed",
+      "details": {
+        "closed": true,
+        "requestsWhileClosing": 0
+      }
+    },
+    {
+      "name": "R2-03 纯导航不重读数据且刷新还原路由",
+      "status": "confirmed",
+      "details": {
+        "navigationCalls": [],
+        "afterReload": "卡片库",
+        "route": "#page=%E5%8D%A1%E7%89%87%E5%BA%93"
+      }
+    },
+    {
+      "name": "R2-04 多条相似知识点必须先明确选择记录对象",
+      "status": "confirmed",
+      "details": {
+        "candidates": [
+          "缓存穿透",
+          "缓存穿透的防护"
+        ],
+        "selected": "缓存穿透的防护",
+        "recordedOn": "缓存穿透的防护"
+      }
+    },
+    {
+      "name": "R2-05 答案曝光和撤销后重评得到改进提示",
+      "status": "test-error",
+      "error": "locator.innerText: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator('.quiz-results-heading')\n"
+    },
+    {
+      "name": "R2-06 搜索入口使用一致的多词语义",
+      "status": "confirmed",
+      "details": {
+        "query": "缓存 布隆",
+        "home": [
+          "detail:note:cache1",
+          "detail:note:cache2"
+        ],
+        "library": [
+          "detail:note:cache1",
+          "detail:note:cache2"
+        ]
+      }
+    },
+    {
+      "name": "R2-07 资料库笔记编辑弹窗关闭仍会丢弃未保存内容",
+      "status": "test-error",
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator('[data-act=\"material-new:note\"]')\n"
+    },
+    {
+      "name": "R2-08 知识卡移动失败时源笔记归属先行改变",
+      "status": "confirmed",
+      "details": {
+        "error": "请求失败（500）。injected card write failure",
+        "cardScope": "计算机 / 缓存",
+        "linkedNoteScope": "计算机 / 数据结构",
+        "inconsistent": true
+      }
+    },
+    {
+      "name": "R2-09 已命名弹窗与移动触控目标状态复核",
+      "status": "confirmed",
+      "details": {
+        "dialog": {
+          "labelledBy": "modal-title",
+          "title": "缓存穿透"
+        },
+        "nav": [
+          {
+            "label": "知识库",
+            "width": 69,
+            "height": 44
+          },
+          {
+            "label": "提问",
+            "width": 57,
+            "height": 44
+          },
+          {
+            "label": "笔记本",
+            "width": 69,
+            "height": 44
+          },
+          {
+            "label": "卡片库",
+            "width": 69,
+            "height": 44
+          },
+          {
+            "label": "今日复习3",
+            "width": 106,
+            "height": 44
+          },
+          {
+            "label": "遗忘记录",
+            "width": 81,
+            "height": 44
+          }
+        ]
+      }
+    }
+  ]
+}

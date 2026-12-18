@@ -1,0 +1,157 @@
+.panel-toggle[aria-expanded="true"] svg:nth-of-type(2),
+.panel-toggle[aria-expanded="false"] svg:first-of-type,
+.directory-collapsed .notebook-list {
+  display: none;
+}
+.notebook-layout.directory-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.directory-toggle {
+  font-size: 13px;
+  min-height: 38px;
+  gap: 7px;
+}
+aside .nav-toggle {
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  padding: 0;
+  justify-content: center;
+  color: var(--muted);
+}
+aside .nav-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+@media (width > 760px) {
+  aside {
+    z-index: 2;
+    overflow-x: hidden;
+  }
+  aside > * {
+    flex-shrink: 0;
+  }
+  .sidebar-subjects {
+    overflow-y: auto;
+    flex-shrink: 1;
+    min-height: 90px;
+  }
+  .nav-collapsed {
+    --sidebar-width: 66px;
+  }
+  .nav-collapsed aside {
+    padding-inline: 10px;
+  }
+  .nav-collapsed .brand {
+    margin-inline: 0;
+  }
+  .nav-collapsed .brand > :not(.nav-toggle),
+  .nav-collapsed .sidebar-subjects {
+    display: none;
+  }
+  .nav-collapsed aside button {
+    width: 100%;
+    height: 43px;
+    padding: 0;
+    justify-content: center;
+    position: relative;
+  }
+  .nav-collapsed aside button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .nav-collapsed aside .nav-toggle {
+    height: 40px;
+    background: var(--canvas);
+    color: var(--accent-deep);
+  }
+  .nav-collapsed aside .nav-toggle:hover {
+    background: var(--soft);
+  }
+  .nav-collapsed aside b {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+    padding: 0 4px;
+    min-width: 17px;
+    line-height: 17px;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--accent-deep);
+    color: white;
+    font-size: 0;
+  }
+  .nav-collapsed aside b::before {
+    content: attr(data-count);
+    font-size: 10px;
+  }
+  .nav-collapsed .nav-label {
+    position: fixed;
+    left: calc(var(--sidebar-width) + 6px);
+    pointer-events: none;
+    opacity: 0;
+    background: var(--ink);
+    color: white;
+    box-shadow: 0 3px 12px #18172e20;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .nav-collapsed aside button:is(:hover, :focus-visible) .nav-label {
+    opacity: 1;
+  }
+}
+@media (760px < width <= 1050px) {
+  .brand {
+    gap: 8px;
+    margin-inline: 0;
+  }
+  .brand strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 760px) {
+  aside {
+    padding-block: 7px;
+    gap: 2px;
+  }
+  .brand {
+    gap: 3px;
+  }
+  .brand .brand-icon,
+  .nav-collapsed aside nav {
+    display: none;
+  }
+  aside .nav-toggle {
+    order: -1;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--accent-deep);
+  }
+  .sidebar-footer {
+    top: 7px;
+  }
+  .directory-toggle {
+    min-height: 44px;
+  }
+}
+
+@media (760px < width <= 1050px) {
+  main[data-page="笔记本"] {
+    padding-inline: 20px;
+  }
+  .notebook-layout:not(.directory-collapsed) {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
+@media (760px < width <= 930px) {
+  body:not(.nav-collapsed) .notebook-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:not(.nav-collapsed) #notebook-results {
+    max-height: 190px;
+    overflow: auto;
+  }
+}

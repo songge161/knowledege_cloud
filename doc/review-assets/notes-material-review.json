@@ -1,0 +1,1003 @@
+{
+  "generatedAt": "2026-12-10T15:53:33.286Z",
+  "frontend": "http://127.0.0.1:5178",
+  "mode": "现有前端 + 各 check 独立浏览器上下文及全内存 API Mock；未知 API 501 阻断；serviceWorkers block；外部 HTTP 与 WebSocket 阻断。",
+  "execution": {
+    "command": "node doc/review-assets/notes-material-review.mjs",
+    "exitCode": 0
+  },
+  "writeScope": [
+    "doc/review-assets/notes-material-review.mjs",
+    "doc/review-assets/notes-material-review.json"
+  ],
+  "sourceSHA256": {
+    "before": {
+      "src/app/main.js": "50d266b4ea53131ad9c8294fd6bffc1547cc85c31447bc1c13d328a23541d48a",
+      "src/features/library/library.js": "1273f2865baeaefb984ce72980044966f1b840857f67006c48b84af4f680f5cc",
+      "src/features/notebook/view.js": "aa9fc26bc9fd1e61ba256f99ab5f2fc76caeb08f8fdd9a2b32d17d0ec11dd69f",
+      "src/shared/api.js": "7926c753f78c7c579e8be8736eba1f8f10fd051689481be5b9d5b867900345ca",
+      "src/features/notebook/MarkdownEditor.jsx": "e22ac1ec15ef73c243f05e6efa1294ecd983e148c8a36a52df1a747852677483"
+    },
+    "after": {
+      "src/app/main.js": "50d266b4ea53131ad9c8294fd6bffc1547cc85c31447bc1c13d328a23541d48a",
+      "src/features/library/library.js": "1273f2865baeaefb984ce72980044966f1b840857f67006c48b84af4f680f5cc",
+      "src/features/notebook/view.js": "aa9fc26bc9fd1e61ba256f99ab5f2fc76caeb08f8fdd9a2b32d17d0ec11dd69f",
+      "src/shared/api.js": "7926c753f78c7c579e8be8736eba1f8f10fd051689481be5b9d5b867900345ca",
+      "src/features/notebook/MarkdownEditor.jsx": "e22ac1ec15ef73c243f05e6efa1294ecd983e148c8a36a52df1a747852677483"
+    },
+    "unchanged": true
+  },
+  "pageErrors": [],
+  "unexpectedApi": [],
+  "realApiOrModelRequests": 0,
+  "checks": [
+    {
+      "id": "P2-A-same-materials",
+      "name": "已有会话与引用时重新确认完全相同资料",
+      "status": "confirmed",
+      "details": {
+        "conclusion": "完全相同引用重新确认后，当前轮次清空，待发送问题保留；后续发送另开会话。原会话与历史内容仍保留，刷新后可由历史入口恢复，不能称为删除历史。",
+        "selectedReferencesBefore": [
+          {
+            "id": "note:notes-review-material",
+            "title": "缓存笔记 · 已保存版",
+            "kind": "note",
+            "book": "notebook:notes-review-materials"
+          }
+        ],
+        "selectedReferencesAfter": [
+          {
+            "id": "note:notes-review-material",
+            "title": "缓存笔记 · 已保存版",
+            "kind": "note",
+            "book": "notebook:notes-review-materials"
+          }
+        ],
+        "afterReselect": {
+          "visibleTurns": 0,
+          "questionDraft": "第二轮：继续解释缓存命中。",
+          "referenceTitles": [
+            "缓存笔记 · 已保存版"
+          ],
+          "oldHistoryVisible": true
+        },
+        "oldId": "chat:notes-review-1",
+        "newId": "chat:notes-review-2",
+        "oldMessages": [
+          {
+            "type": "human",
+            "content": "请根据选中的参考资料回答，明确区分资料记载与补充判断，每个关键事实附上对应资料 ID。若资料不足请说明。\n第一轮：解释缓存命中。"
+          },
+          {
+            "type": "ai",
+            "content": "隔离 Mock 回答 chat:notes-review-1：没有调用真实模型。"
+          }
+        ],
+        "restoredQuestion": "第一轮：解释缓存命中。",
+        "restoredAnswer": "隔离 Mock 回答 chat:notes-review-1：没有调用真实模型。",
+        "oldHistoryRestoredAfterReload": true,
+        "oldHistoryDeleted": false
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            2156,
+            2159,
+            2179,
+            2192,
+            2196,
+            2197,
+            3389,
+            3392,
+            4023,
+            4077
+          ]
+        },
+        {
+          "file": "src/shared/api.js",
+          "lines": [
+            108,
+            109,
+            111
+          ]
+        }
+      ],
+      "acceptanceCriteria": [
+        "复现断言：首次发送后有 1 轮且有引用；不改勾选再次确认后有 0 轮；两次发送使用不同 session_id。",
+        "历史边界断言：原 session.messages 与设置条目保持不变，刷新后点原历史入口可恢复第一轮，且没有 DELETE 请求。",
+        "修复验收：已有会话中确认相同引用集合后，原轮次仍显示，继续发送复用原 session_id。"
+      ],
+      "isolation": {
+        "serviceWorkers": "block",
+        "allApiRequestsMocked": true,
+        "apiRequests": 31,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": [],
+        "routeErrors": [],
+        "nativeDialogs": [],
+        "blockedExternal": [],
+        "blockedWebSockets": [
+          "ws://127.0.0.1:5178/",
+          "ws://127.0.0.1:5178/",
+          "ws://127.0.0.1:5178/",
+          "ws://127.0.0.1:5178/"
+        ]
+      },
+      "apiTrace": [
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "sources",
+          "query": "?notebook_id=notebook%3Anotes-review-materials&limit=100&offset=0",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review-materials",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/context",
+          "query": "",
+          "body": {
+            "notebook_id": "notebook:notes-review-materials",
+            "context_config": {
+              "sources": {},
+              "notes": {
+                "note:notes-review-material": "full content"
+              }
+            }
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/sessions",
+          "query": "",
+          "body": {
+            "notebook_id": "notebook:notes-review",
+            "title": "请根据选中的参考资料回答，明确区分资料记载与补充判断，每个关键事实附上对应资料 ID。若资"
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/execute",
+          "query": "",
+          "body": {
+            "session_id": "chat:notes-review-1",
+            "message": "请根据选中的参考资料回答，明确区分资料记载与补充判断，每个关键事实附上对应资料 ID。若资料不足请说明。\n第一轮：解释缓存命中。",
+            "context": {
+              "sources": [],
+              "notes": [
+                {
+                  "id": "note:notes-review-material",
+                  "notebook_id": "notebook:notes-review-materials",
+                  "title": "缓存笔记 · 已保存版",
+                  "content": "SAVED-V1：已保存正文，只包含缓存命中的定义。",
+                  "updated": "2026-12-10T07:00:00.000Z"
+                }
+              ]
+            }
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:notes-review-config",
+          "query": "",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:notes-review-materials\"},\"noteLocations\":{\"note:notes-review-material\":{\"scope\":\"计算机 / 缓存\",\"book\":\"notebook:notes-review-materials\"}},\"conversations\":{\"chat:notes-review-1\":{\"id\":\"chat:notes-review-1\",\"subject\":\"计算机 / 缓存\",\"title\":\"第一轮：解释缓存命中。\",\"references\":[{\"id\":\"note:notes-review-material\",\"title\":\"缓存笔记 · 已保存版\",\"kind\":\"note\",\"book\":\"notebook:notes-review-materials\"}]}},\"answerNotes\":{}}}"
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "sources",
+          "query": "?notebook_id=notebook%3Anotes-review-materials&limit=100&offset=0",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review-materials",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/context",
+          "query": "",
+          "body": {
+            "notebook_id": "notebook:notes-review-materials",
+            "context_config": {
+              "sources": {},
+              "notes": {
+                "note:notes-review-material": "full content"
+              }
+            }
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/sessions",
+          "query": "",
+          "body": {
+            "notebook_id": "notebook:notes-review",
+            "title": "请根据选中的参考资料回答，明确区分资料记载与补充判断，每个关键事实附上对应资料 ID。若资"
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/execute",
+          "query": "",
+          "body": {
+            "session_id": "chat:notes-review-2",
+            "message": "请根据选中的参考资料回答，明确区分资料记载与补充判断，每个关键事实附上对应资料 ID。若资料不足请说明。\n第二轮：继续解释缓存命中。",
+            "context": {
+              "sources": [],
+              "notes": [
+                {
+                  "id": "note:notes-review-material",
+                  "notebook_id": "notebook:notes-review-materials",
+                  "title": "缓存笔记 · 已保存版",
+                  "content": "SAVED-V1：已保存正文，只包含缓存命中的定义。",
+                  "updated": "2026-12-10T07:00:00.000Z"
+                }
+              ]
+            }
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:notes-review-config",
+          "query": "",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:notes-review-materials\"},\"noteLocations\":{\"note:notes-review-material\":{\"scope\":\"计算机 / 缓存\",\"book\":\"notebook:notes-review-materials\"}},\"conversations\":{\"chat:notes-review-1\":{\"id\":\"chat:notes-review-1\",\"subject\":\"计算机 / 缓存\",\"title\":\"第一轮：解释缓存命中。\",\"references\":[{\"id\":\"note:notes-review-material\",\"title\":\"缓存笔记 · 已保存版\",\"kind\":\"note\",\"book\":\"notebook:notes-review-materials\"}]},\"chat:notes-review-2\":{\"id\":\"chat:notes-review-2\",\"subject\":\"计算机 / 缓存\",\"title\":\"第二轮：继续解释缓存命中。\",\"references\":[{\"id\":\"note:notes-review-material\",\"title\":\"缓存笔记 · 已保存版\",\"kind\":\"note\",\"book\":\"notebook:notes-review-materials\"}]}},\"answerNotes\":{}}}"
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "chat/sessions/chat:notes-review-1",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        }
+      ]
+    },
+    {
+      "id": "P2-D-library-note-close",
+      "name": "资料库新建与编辑笔记关闭重开后的草稿边界",
+      "status": "confirmed",
+      "details": {
+        "conclusion": "资料库新建/编辑笔记填入未保存标题和正文后，关闭均直接生效，没有草稿确认或恢复。新建重开为空；编辑重开恢复已存原值，已保存笔记未被改写。该弹窗路径没有草稿保护。",
+        "newReopened": {
+          "title": "",
+          "content": ""
+        },
+        "editReopened": {
+          "title": "缓存笔记 · 已保存版",
+          "content": "SAVED-V1：已保存正文，只包含缓存命中的定义。"
+        },
+        "nativeConfirmCount": 0,
+        "draftProtectionObserved": false,
+        "savedNoteUnchanged": true,
+        "apiWrites": 0
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            228,
+            230,
+            245,
+            247,
+            2110,
+            2133,
+            2137,
+            2141,
+            2207,
+            2226,
+            2334
+          ]
+        }
+      ],
+      "acceptanceCriteria": [
+        "复现断言：新建填标题与正文→关闭→新建，标题及正文均为空；编辑填修改→关闭→重开，标题正文均为已存原值。",
+        "保护判断断言：关闭没有原生确认或草稿提示，sessionStorage 无草稿，且无任何 API 写入。",
+        "修复验收：dirty 关闭提供继续编辑/保留草稿/放弃选项；继续编辑和保留草稿后可恢复填写内容。"
+      ],
+      "isolation": {
+        "serviceWorkers": "block",
+        "allApiRequestsMocked": true,
+        "apiRequests": 20,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": [],
+        "routeErrors": [],
+        "nativeDialogs": [],
+        "blockedExternal": [],
+        "blockedWebSockets": [
+          "ws://127.0.0.1:5178/",
+          "ws://127.0.0.1:5178/"
+        ]
+      },
+      "apiTrace": [
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "sources",
+          "query": "?notebook_id=notebook%3Anotes-review-materials&limit=100&offset=0",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review-materials",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes/note:notes-review-material",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes/note:notes-review-material",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes/note:notes-review-material",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes/note:notes-review-material",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        }
+      ]
+    },
+    {
+      "id": "NOTEBOOK-dirty-ask-saved",
+      "name": "笔记本 dirty 时基于笔记提问使用已保存版本",
+      "status": "confirmed",
+      "details": {
+        "conclusion": "已有笔记处于 dirty 状态时，基于笔记提问按 ID 获取已保存正文与标题；Mock chat/execute 的 context 是 SAVED-V1，未发送 DRAFT-V2。草稿未被保存或丢弃，返回笔记本仍可继续编辑。",
+        "savedVersion": {
+          "id": "note:notes-review-material",
+          "notebook_id": "notebook:notes-review-materials",
+          "title": "缓存笔记 · 已保存版",
+          "content": "SAVED-V1：已保存正文，只包含缓存命中的定义。",
+          "updated": "2026-12-10T07:00:00.000Z"
+        },
+        "draftBefore": {
+          "id": "note:notes-review-material",
+          "scope": "计算机 / 缓存",
+          "title": "缓存笔记 · 未保存草稿",
+          "content": "DRAFT-V2：未保存正文，新增缓存穿透与布隆过滤器。",
+          "updated": "2026-12-10T07:00:00.000Z",
+          "dirty": true
+        },
+        "contextSentToMock": {
+          "sources": [],
+          "notes": [
+            {
+              "id": "note:notes-review-material",
+              "notebook_id": "notebook:notes-review-materials",
+              "title": "缓存笔记 · 已保存版",
+              "content": "SAVED-V1：已保存正文，只包含缓存命中的定义。",
+              "updated": "2026-12-10T07:00:00.000Z"
+            }
+          ]
+        },
+        "draftAfterAsk": {
+          "id": "note:notes-review-material",
+          "scope": "计算机 / 缓存",
+          "title": "缓存笔记 · 未保存草稿",
+          "content": "DRAFT-V2：未保存正文，新增缓存穿透与布隆过滤器。",
+          "updated": "2026-12-10T07:00:00.000Z",
+          "dirty": true
+        },
+        "restoredDraftAfterReturn": true,
+        "noteContentWrites": 0
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            2249,
+            2250,
+            2254,
+            2273,
+            2274,
+            2439,
+            2456,
+            2871,
+            4026
+          ]
+        },
+        {
+          "file": "src/features/library/library.js",
+          "lines": [
+            164,
+            168,
+            170,
+            178
+          ]
+        },
+        {
+          "file": "src/features/notebook/view.js",
+          "lines": [
+            35,
+            36
+          ]
+        },
+        {
+          "file": "src/shared/api.js",
+          "lines": [
+            121,
+            126
+          ]
+        }
+      ],
+      "acceptanceCriteria": [
+        "已有已存笔记→改标题正文为 dirty→基于笔记提问→发送：Mock context.notes 必须明确断言等于 SAVED-V1，且不包含 DRAFT-V2。",
+        "返回笔记本：仍恢复 DRAFT-V2 与 dirty 状态，资料正文无 PUT/POST。",
+        "产品验收：dirty 操作时说明正在用已保存版本，或允许明确选择/保存当前草稿后再提问；版本选择与转卡保持可解释的一致性。"
+      ],
+      "isolation": {
+        "serviceWorkers": "block",
+        "allApiRequestsMocked": true,
+        "apiRequests": 17,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": [],
+        "routeErrors": [],
+        "nativeDialogs": [],
+        "blockedExternal": [],
+        "blockedWebSockets": [
+          "ws://127.0.0.1:5178/",
+          "ws://127.0.0.1:5178/"
+        ]
+      },
+      "apiTrace": [
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review-materials",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes/note:notes-review-material",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/context",
+          "query": "",
+          "body": {
+            "notebook_id": "notebook:notes-review-materials",
+            "context_config": {
+              "sources": {},
+              "notes": {
+                "note:notes-review-material": "full content"
+              }
+            }
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/sessions",
+          "query": "",
+          "body": {
+            "notebook_id": "notebook:notes-review",
+            "title": "请根据选中的参考资料回答，明确区分资料记载与补充判断，每个关键事实附上对应资料 ID。若资"
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "POST",
+          "path": "chat/execute",
+          "query": "",
+          "body": {
+            "session_id": "chat:notes-review-1",
+            "message": "请根据选中的参考资料回答，明确区分资料记载与补充判断，每个关键事实附上对应资料 ID。若资料不足请说明。\n请说明这篇笔记的版本。",
+            "context": {
+              "sources": [],
+              "notes": [
+                {
+                  "id": "note:notes-review-material",
+                  "notebook_id": "notebook:notes-review-materials",
+                  "title": "缓存笔记 · 已保存版",
+                  "content": "SAVED-V1：已保存正文，只包含缓存命中的定义。",
+                  "updated": "2026-12-10T07:00:00.000Z"
+                }
+              ]
+            }
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "PUT",
+          "path": "notes/note:notes-review-config",
+          "query": "",
+          "body": {
+            "title": "知识云设置",
+            "content": "{\"schema\":\"homecc-settings-v1\",\"settings\":{\"subjects\":[\"计算机\",\"计算机 / 缓存\"],\"semantic\":false,\"materialNotebooks\":{\"计算机 / 缓存\":\"notebook:notes-review-materials\"},\"noteLocations\":{\"note:notes-review-material\":{\"scope\":\"计算机 / 缓存\",\"book\":\"notebook:notes-review-materials\"}},\"conversations\":{\"chat:notes-review-1\":{\"id\":\"chat:notes-review-1\",\"subject\":\"计算机 / 缓存\",\"title\":\"请说明这篇笔记的版本。\",\"references\":[{\"id\":\"note:notes-review-material\",\"kind\":\"note\",\"book\":\"notebook:notes-review-materials\",\"title\":\"缓存笔记 · 已保存版\"}]}},\"answerNotes\":{}}}"
+          },
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review-materials",
+          "status": 200,
+          "handler": "in-memory-mock"
+        }
+      ]
+    },
+    {
+      "id": "NOTEBOOK-dirty-card-draft",
+      "name": "笔记本 dirty 时转知识卡使用当前草稿版本",
+      "status": "confirmed",
+      "details": {
+        "conclusion": "同一 dirty 笔记的转知识卡入口直接以当前 DRAFT-V2 与草稿标题预填卡片；与基于笔记提问使用 SAVED-V1 不同。打开/关闭转卡表单没有保存笔记、卡片或调用模型，原笔记草稿仍在。",
+        "savedVersion": {
+          "id": "note:notes-review-material",
+          "notebook_id": "notebook:notes-review-materials",
+          "title": "缓存笔记 · 已保存版",
+          "content": "SAVED-V1：已保存正文，只包含缓存命中的定义。",
+          "updated": "2026-12-10T07:00:00.000Z"
+        },
+        "draftBefore": {
+          "id": "note:notes-review-material",
+          "scope": "计算机 / 缓存",
+          "title": "缓存笔记 · 未保存草稿",
+          "content": "DRAFT-V2：未保存正文，新增缓存穿透与布隆过滤器。",
+          "updated": "2026-12-10T07:00:00.000Z",
+          "dirty": true
+        },
+        "cardFields": {
+          "title": "缓存笔记 · 未保存草稿",
+          "question": "缓存笔记 · 未保存草稿",
+          "answer": "DRAFT-V2：未保存正文，新增缓存穿透与布隆过滤器。"
+        },
+        "noteContentWrites": 0,
+        "modelExecuteRequests": 0,
+        "draftRetained": true
+      },
+      "evidence": [
+        {
+          "file": "src/app/main.js",
+          "lines": [
+            2862,
+            2863,
+            2864,
+            2866,
+            1171,
+            1174,
+            2871
+          ]
+        },
+        {
+          "file": "src/features/notebook/view.js",
+          "lines": [
+            35,
+            36
+          ]
+        }
+      ],
+      "acceptanceCriteria": [
+        "已有已存笔记→改标题正文为 dirty→转成知识卡：卡片名称/问题等于草稿标题，答案严格等于 DRAFT-V2，已存笔记仍为 SAVED-V1。",
+        "打开/关闭表单不点保存：无数据写入和 chat/execute，笔记本仍显示原 dirty 草稿。",
+        "产品验收：明确标示转卡取当前草稿；与提问入口并列时说明两个入口使用的版本，或统一为用户选择的版本。"
+      ],
+      "isolation": {
+        "serviceWorkers": "block",
+        "allApiRequestsMocked": true,
+        "apiRequests": 8,
+        "continuedApiRequests": 0,
+        "unexpectedApi": [],
+        "pageErrors": [],
+        "routeErrors": [],
+        "nativeDialogs": [],
+        "blockedExternal": [],
+        "blockedWebSockets": [
+          "ws://127.0.0.1:5178/",
+          "ws://127.0.0.1:5178/"
+        ]
+      },
+      "apiTrace": [
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review-materials",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes/note:notes-review-material",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notebooks",
+          "query": "",
+          "status": 200,
+          "handler": "in-memory-mock"
+        },
+        {
+          "method": "GET",
+          "path": "notes",
+          "query": "?notebook_id=notebook%3Anotes-review",
+          "status": 200,
+          "handler": "in-memory-mock"
+        }
+      ]
+    }
+  ]
+}

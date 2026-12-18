@@ -1,0 +1,32 @@
+{
+  "name": "homecc-knowledge-cloud",
+  "version": "0.1.1",
+  "scripts": {
+    "test": "node --test",
+    "start": "vite --host 127.0.0.1 --port 5178 --strictPort",
+    "build": "vite build",
+    "build:standalone": "npm run build",
+    "test:e2e": "node tests/e2e/verify-v1.mjs",
+    "test:content": "node tests/e2e/verify-content.mjs",
+    "start:standalone": "vite --host 127.0.0.1 --port 5179 --strictPort",
+    "start:backend": "uv run --directory backend uvicorn knowledge_cloud.app:app --host 127.0.0.1 --port 5180"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "@mdit/plugin-katex": "^1.2.1",
+    "@uiw/react-md-editor": "4.2.3",
+    "katex": "^0.19.1",
+    "lucide": "^1.88.0",
+    "markdown-it": "^15.0.3",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "ts-fsrs": "^5.4.2",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "prettier": "^3.10.2"
+  },
+  "type": "module"
+}

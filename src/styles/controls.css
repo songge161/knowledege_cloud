@@ -1,0 +1,312 @@
+/* Keep the native form semantics, including keyboard focus and mixed checks. */
+:root {
+  --control-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8 3 3 6-6'/%3E%3C/svg%3E");
+  --control-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23666582' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+body input:is([type="checkbox"], [type="radio"]):not(.pp-modes input) {
+  appearance: none;
+  vertical-align: middle;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  margin: 0;
+  border: 1.5px solid #bdbdd4;
+  border-radius: 5px;
+  background: var(--panel) center no-repeat;
+  cursor: pointer;
+  transition:
+    background-color 0.14s,
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+body input[type="radio"]:not(.pp-modes input) {
+  border-radius: 50%;
+}
+body input:is([type="checkbox"], [type="radio"]):not(.pp-modes input):checked,
+body input[type="checkbox"]:indeterminate {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: var(--control-tick);
+}
+body input[type="radio"]:not(.pp-modes input):checked {
+  background-image: radial-gradient(circle, white 0 3px, transparent 3.7px);
+}
+body input[type="checkbox"]:indeterminate {
+  background-image: linear-gradient(white, white);
+  background-size: 9px 2px;
+}
+body
+  input:is([type="checkbox"], [type="radio"]):not(
+    .pp-modes input
+  ):enabled:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--soft);
+}
+body input:is([type="checkbox"], [type="radio"]):not(.pp-modes input):disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+body .quiz-type-grid label.quiz-type,
+body .quiz-options label.quiz-option {
+  align-items: center;
+}
+body label:is(.choice, .quiz-type, .quiz-option):has(input:enabled):hover {
+  border-color: #c5bafa;
+}
+body label.choice:has(input:checked) {
+  background: var(--soft);
+  color: var(--accent-deep);
+  border-color: #cfc6fc;
+}
+:is(.qw-branches, .qw-assist, .quiz-reference) > summary {
+  list-style: none;
+}
+:is(.qw-branches, .qw-assist, .quiz-reference)
+  > summary::-webkit-details-marker {
+  display: none;
+}
+:is(.qw-branches, .qw-assist, .quiz-reference) > summary::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 9px 2px 2px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(-45deg);
+}
+:is(.qw-branches, .qw-assist, .quiz-reference)[open] > summary::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+input[type="file"]::file-selector-button {
+  background: var(--soft);
+  color: var(--accent-deep);
+  font: inherit;
+  font-weight: 550;
+  margin-right: 10px;
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+select:where(:not([multiple])) {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  background: white;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-overflow: ellipsis;
+}
+body
+  select:not([multiple]):not(.card-polish-select select):not(
+    .chat-strength select
+  ) {
+  padding-right: 33px;
+  background-image: var(--control-arrow);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+body select:enabled:hover {
+  border-color: #bbb2e6;
+}
+body select:focus-visible,
+body select[aria-expanded="true"] {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--soft);
+}
+body select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.qw-directory-toggle::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--control-arrow);
+}
+.qw-directory-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+.option-menu {
+  position: fixed;
+  z-index: 100;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  outline: none;
+  box-shadow:
+    0 8px 28px #29245c1c,
+    0 2px 5px #29245c0a;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.option-menu [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.option-menu .active {
+  background: var(--canvas);
+}
+.option-menu [aria-selected="true"] {
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+.option-menu [aria-selected="true"].active {
+  background: var(--soft);
+}
+.option-menu [aria-selected="true"]::after {
+  content: "";
+  flex: none;
+  width: 17px;
+  height: 17px;
+  background: var(--accent);
+  mask: var(--control-tick) center no-repeat;
+}
+.option-menu [aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+dialog.decision {
+  width: min(408px, calc(100vw - 28px));
+  padding: 22px;
+  scroll-padding: 12px;
+  border-radius: 19px;
+}
+.decision::backdrop {
+  background: #1d19394d;
+  backdrop-filter: blur(3px);
+}
+.decision-heading,
+.decision footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.decision-heading span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--soft);
+  color: var(--accent-deep);
+  border-radius: 11px;
+}
+.decision-warning .decision-heading span {
+  background: #fff0ef;
+  color: #b33945;
+}
+.decision-heading svg {
+  width: 20px;
+  height: 20px;
+}
+.decision p:not(:empty) {
+  line-height: 1.8;
+  margin: 13px 0;
+}
+.decision footer {
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+.decision button {
+  min-height: 40px;
+  min-width: 80px;
+  justify-content: center;
+  padding: 7px 15px;
+}
+.decision .danger {
+  background: #bc3549;
+  border-color: transparent;
+}
+.decision .danger:enabled:hover {
+  background: #a12939;
+}
+.decision button:disabled {
+  cursor: not-allowed;
+}
+.field-hint {
+  font-size: 13px;
+  margin-top: 6px;
+  color: #a12939;
+}
+:is(input, textarea, select):invalid:has(+ .field-hint) {
+  border-color: #c55965;
+}
+#notice:not(:empty),
+.qw-feedback:not(:empty) {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 16px;
+  box-shadow: 0 6px 24px #29245c1c;
+}
+#notice:not(:empty)::before,
+.qw-feedback:not(:empty)::before {
+  content: "i";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent-deep);
+  font: 600 14px/1 system-ui;
+}
+.qw-feedback:not(:empty) {
+  flex: none;
+  margin: 6px var(--gutter, 16px) 12px;
+  background: var(--canvas);
+  box-shadow: none;
+}
+dialog:not([data-size^="quiz"]) > .qw-feedback {
+  position: sticky;
+  bottom: 0;
+  margin: 10px 0 0;
+  z-index: 3;
+}
+dialog[data-size="regular"]:has(
+    > :is(.module-actions, .quiz-actions) > .danger
+  ) {
+  width: min(430px, 94vw);
+}
+dialog[data-size="regular"]
+  > :is(.module-actions, .quiz-actions):has(> .danger) {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+@media (forced-colors: active) {
+  body input:is([type="checkbox"], [type="radio"]):not(.pp-modes input) {
+    appearance: auto;
+  }
+  .option-menu .active {
+    outline: 2px solid Highlight;
+  }
+}
